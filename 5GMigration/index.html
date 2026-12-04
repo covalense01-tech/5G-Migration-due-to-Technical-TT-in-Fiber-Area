@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5G Migration Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #000000;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #ff0000;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .td-style {
+            background-color: #cacaca;
+            font-weight: bold;
+            width: 15%;
+        }
+        
+        .td-style-cpy {
+            background-color: #cacaca;
+            font-weight: bold;
+            width: 30%;
+        }
+        
+        #probing_src {
+            width: 10%;
+        }
+        
+        .agent-guide,
+        .script {
+            width: 25%;
+        }
+        
+        .input-text,
+        .input-select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .input-container {
+            width: 25%;
+        }
+        
+        .button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .reset-button {
+            background-color: #ff0000;
+            color: white;
+        }
+        
+        .copy-button {
+            background-color: #0b570e;
+            color: white;
+            text-align: center;
+        }
+        
+        #result-table {
+            display: table;
+            width: 50%;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2 style="color: #ff0000; text-align: center;">5G Migration due to Technical TT in Fiber Area</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Probing Questions</th>
+                <th>Probing Source</th>
+                <th>Advisor Remarks</th>
+                <th>Agent Guide</th>
+                <th>Script</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="td-style">Migration Trigger</td>
+                <td id="probing_src">Customer</td>
+                <td class="input-container">
+                    <input type="text" id="migration-trigger-input" class="input-text" placeholder="5G Technical Complaint" readonly value="5G Technical Complaint">
+                </td>
+                <td class="agent-guide">To improve Home Broadband service for 5G customers in areas where Fiber is available, any customer reporting technical issues will first be assessed for Fiber migration eligibility.<br><br>If the location is RFS (Ready for Service), Fixed
+                    Care agents will encourage the customer to migrate to Fiber and raise a migration trouble ticket.<br><br>If the location is non-RFS, agents will proceed with troubleshooting based on the 5G Support Process guidelines.<br><br>If there
+                    is a previous Migration TT with Failed status, agents will proceed with troubleshooting based on the 5G Support Process guidelines. Failed status can be one of the following:<br><br><b>1. Migration Pending</b> - Incorrect or no Contact
+                    Details
+                    <br><b>2. Migration Failed</b> - Blockage Issue<br><b>3. Migration Failed</b> - Access Issue<br><b>4. Migration Failed</b> - ZSB is non-RFS<br><b>5. Migration Failed</b> - Customer cancelled<br><b>6. Migration Failed</b> - IBC Issue
+                    <br><b>7. Migration Pending</b> - Splitter Full<br><b>8. Migration Pending</b> - Civil work approval required<br>
+
+                </td>
+                <td class="script" rowspan="5"><i>I understand that you are experiencing issues with your connection. I sincerely apologize for the inconvenience this has caused you.<br><br>To assist you with your complaint, could you please provide your Zone, Street, Building address,
+                    Unit number, and Kahramaa ID? </i><br><br><b>Scenario 1: Location is RFS for Consumer:</b> <br><i>Upon checking your account and service details, I see that the issue you’re facing is related to the current technology type. The only permanent
+                    resolution for this issue is upgrading your service to fiber.</i><b><br><br>Scenario 2:</b><br>Proceed with Technical TS and raise technical TT if required<br><br></td>
+            </tr>
+            <tr>
+                <td class="td-style">Location (Z/S/B No)</td>
+                <td id="probing_src">Customer</td>
+                <td class="input-container">
+                    <input type="text" id="location-input" class="input-text" placeholder="Enter Location">
+                </td>
+                <td class="agent-guide" rowspan="2">https://vfqhomeconnect.vodafone.com.qa/</td>
+            </tr>
+            <tr>
+                <td class="td-style">Building Name</td>
+                <td id="probing_src">As per Fiber Portal</td>
+                <td class="input-container">
+                    <input type="text" id="building-name-input" class="input-text" placeholder="Enter Building Name">
+                </td>
+            </tr>
+            <tr>
+                <td class="td-style">Floor No and Unit No</td>
+                <td id="probing_src">Customer</td>
+                <td class="input-container">
+                    <input type="text" id="floor-unit-input" class="input-text" placeholder="Enter Floor no. and Unit no.">
+                </td>
+                <td class="agent-guide">Required</td>
+            </tr>
+            <tr>
+                <td class="td-style">Kahramaa ID</td>
+                <td id="probing_src">Customer</td>
+                <td class="input-container">
+                    <input type="text" id="kahramaa-id-input" class="input-text" placeholder="Enter Kahramaa ID">
+                </td>
+                <td class="agent-guide"><b>Red Plate Number on door</b><br><br>Check Kahramaa ID number<br><img src="https://me-integration.knowmax.ai/serve/vodafone/e95dec10-9a16-11f0-8281-fb836a2eff4c-blob" alt="image-updated" border="0" width="500px"></td>
+            </tr>
+            <tr>
+                <td class="td-style">Migration offer</td>
+                <td id="probing_src">Agent</td>
+                <td class="input-container">
+                    <div id="migration-offer-checkboxes" class="checkbox-group">
+
+                        <label>
+                            <input type="checkbox" name="migration-offer" value="Partial discount"> Partial discount
+                        </label>
+                        <label>
+                            <input type="checkbox" name="migration-offer" value="OSNTv"> OSNTv
+                        </label>
+                        <label>
+                            <input type="checkbox" name="migration-offer" value="No relock-in"> No relock-in
+                        </label>
+                        <label>
+                            <input type="checkbox" name="migration-offer" value="2 months free"> 2 months free
+                        </label>
+                    </div>
+                </td>
+                <td class="agent-guide"><b>Partial discount:</b> As per prevailing market offer.<br><br><b>OSN Tv:</b> OSN TV is provided free of charge. However, customer will enter a new lock-in period specifically for the OSN service.<br><br><b>Contractual Period:</b> The
+                    new plan won’t have a fresh lock-in, but it will carry over the existing plan’s duration.<br><br><b>2 months free:</b> Agent can offer 2 months free as last resort to convince the customer to migrate and only if there is no previous
+                    fiber plan disconnected within the last 12 months.
+                </td>
+                <td class="script"><b>Offer:</b><br><i>Upgrading to fiber will ensure a more stable and reliable connection with faster speeds and unlimited internet. There is also complimentary OSNTV and free landline to landline calls. Once you agree, we can proceed arranging
+                    the upgrade.</i><br><br><b>Handling Refusal:</b><br><i>“I understand your concern. However, I must inform you that with the current setup, we are unable to raise a complaint ticket, as the issue can only be resolved through migration to
+                    fiber upgrade. Without upgrade, we won’t be able to proceed further with a technical resolution.”<br><br>“Just to reassure you, if you agree to upgrade your service to fiber, your contract will not be re-locked. The change is only a technology
+                    upgrade to improve your service quality, and it does not affect your existing contract terms or plan commitment period.”</i></td>
+            </tr>
+            <tr>
+                <td class="td-style">New Plan</td>
+                <td id="probing_src">Customer</td>
+                <td class="input-container">
+                    <select id="new-plan-select" class="input-select">
+                        <option value="">-- Select a plan --</option>
+                        <option value="Gigahome 1 Gbps">Gigahome 1 Gbps</option>
+                        <option value="Gigahome 2 Gbps">Gigahome 2 Gbps</option>
+                    </select>
+                </td>
+                <td class="agent-guide"></td>
+                <td class="script"></td>
+            </tr>
+            <tr>
+                <td class="td-style">Customer Contact No:</td>
+                <td id="probing_src">Customer</td>
+                <td class="input-container">
+                    <input type="text" id="contact-no-input" class="input-text" placeholder="Enter Customer contact no.">
+                </td>
+                <td class="agent-guide" rowspan="2">In case the numbers shared are not the same as the current notification number but are registered under the customer’s account, kindly check if the customer wishes to update the notification number.</td>
+                <td class="script" rowspan="2"><i>Thank you for providing the contact numbers. I noticed that the numbers you've shared are different from the current notification number on your account, but they are still registered under your profile. Would you like to update your notification
+                    number to one of these?</i></td>
+            </tr>
+            <tr>
+                <td class="td-style">Customer Alternate No:</td>
+                <td id="probing_src">Customer</td>
+                <td class="input-container">
+                    <input type="text" id="alternate-no-input" class="input-text" placeholder="Enter Customer alternate no.">
+                </td>
+            </tr>
+            <tr>
+                <td class="td-style">Preferred date and time:</td>
+                <td id="probing_src">Customer</td>
+                <td class="input-container">
+                    <input type="datetime-local" id="callback-time-input" class="input-text">
+                </td>
+                <td class="agent-guide">The standard callback time is up to 4 hours for requests submitted before 8 PM. You will receive a call from Vodafone to complete the request process. Please expect the call within 4 hours. If you have a preferred time for the callback,
+                    feel free to let me know and I’ll make a note of it for you.</td>
+                <td class="script"><i>You will receive a call from Vodafone to complete the request process. Please expect the call within 4 hours. If you have a preferred time for the callback, feel free to let me know and I’ll make a note of it for you.</i></td>
+            </tr>
+            <tr>
+                <td class="td-style">Remarks</td>
+                <td id="probing_src">Agent</td>
+                <td class="input-container">
+                    <input type="text" id="remarks-input" class="input-text" placeholder="Enter remarks">
+                </td>
+                <td class="agent-guide">You may add here any request from the customer. Raise the TT using the generated TT description below.<br><br><b>TT LOV:</b><br><br><b>Source:</b> Customer <br><b>TT Category:</b> Fixed_QA<br><b>Area: </b> Modification<br><b>Sub-Area:</b>                    Fixed Home Move<br><b>Hashtag:</b> 5GComplaints in RFS location<br><br><b>Note:</b> Attach RFS Screenshot in TT attachment.
+                </td>
+                <td class="script"></td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <button id="reset-button" class="button reset-button">Reset</button>
+
+    <h2 style="color: #ff0000; text-align: center;">Call Summary</h2>
+    <table id="result-table">
+        <thead>
+            <tr>
+                <th>Probing Questions</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr id="result-migration-trigger">
+                <td class="td-style-cpy">Migration Trigger:</td>
+                <td>5G Technical Complaint</td>
+            </tr>
+            <tr id="result-location">
+                <td class="td-style-cpy">Location (Z/S/B No):</td>
+                <td></td>
+            </tr>
+            <tr id="result-building-name">
+                <td class="td-style-cpy">Building Name:</td>
+                <td></td>
+            </tr>
+            <tr id="result-floor-unit">
+                <td class="td-style-cpy">Floor No and Unit No:</td>
+                <td></td>
+            </tr>
+            <tr id="result-kahramaa-id">
+                <td class="td-style-cpy">Kahramaa ID:</td>
+                <td></td>
+            </tr>
+            <tr id="result-migration-offer">
+                <td class="td-style-cpy">Migration offer:</td>
+                <td></td>
+            </tr>
+            <tr id="result-new-plan">
+                <td class="td-style-cpy">New Plan:</td>
+                <td></td>
+            </tr>
+            <tr id="result-contact-no">
+                <td class="td-style-cpy">Customer Contact No:</td>
+                <td></td>
+            </tr>
+            <tr id="result-alternate-no">
+                <td class="td-style-cpy">Customer Alternate No:</td>
+                <td></td>
+            </tr>
+            <tr id="result-callback-time">
+                <td class="td-style-cpy">Preferred date and time:</td>
+                <td></td>
+            </tr>
+            <tr id="result-remarks">
+                <td class="td-style-cpy">Remarks:</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button id="copy-button" class="button copy-button">Copy Table</button>
+
+    <script>
+        // Get all input and select elements from the first table
+        const inputIds = [
+            'location-input', 'building-name-input',
+            'floor-unit-input', 'kahramaa-id-input', 'new-plan-select',
+            'contact-no-input', 'alternate-no-input',
+            'callback-time-input', 'remarks-input'
+        ];
+
+        // Get the result table and copy button
+        const resultTable = document.getElementById('result-table');
+        const copyButton = document.getElementById('copy-button');
+        const migrationOfferCheckboxes = document.querySelectorAll('input[name="migration-offer"]');
+
+        /**
+         * Updates the Call Summary table with values from the input fields and checkboxes.
+         */
+        function updateResults() {
+            let hasInput = false;
+
+            // Handle regular text, select, and datetime-local inputs
+            inputIds.forEach(id => {
+                const inputElement = document.getElementById(id);
+                const resultElement = document.getElementById(`result-${id.replace('-input', '').replace('-select', '')}`);
+
+                let value = '';
+                if (inputElement) {
+                    if (id === 'callback-time-input' && inputElement.value) {
+                        const date = new Date(inputElement.value);
+                        if (!isNaN(date)) {
+                            const formattedDate = date.toLocaleDateString();
+                            const formattedTime = date.toLocaleTimeString([], {
+                                hour: 'numeric',
+                                minute: '2-digit',
+                                hour12: true
+                            });
+                            value = `${formattedDate} ${formattedTime}`;
+                        }
+                    } else if (inputElement.tagName === 'SELECT' || inputElement.type !== 'datetime-local') {
+                        value = inputElement.value;
+                    }
+                }
+
+                if (resultElement && resultElement.children.length > 1) {
+                    if (value.trim() !== '') {
+                        resultElement.children[1].textContent = value;
+                        hasInput = true;
+                    } else {
+                        resultElement.children[1].textContent = '';
+                    }
+                }
+            });
+
+            // Handle migration offer checkboxes
+            const selectedOffers = Array.from(migrationOfferCheckboxes)
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.value);
+            const migrationOfferResultElement = document.getElementById('result-migration-offer');
+
+            if (migrationOfferResultElement && migrationOfferResultElement.children.length > 1) {
+                if (selectedOffers.length > 0) {
+                    migrationOfferResultElement.children[1].textContent = selectedOffers.join(', ');
+                    hasInput = true;
+                } else {
+                    migrationOfferResultElement.children[1].textContent = '';
+                }
+            }
+
+            // The read-only field ("Migration Trigger") is always present and doesn't count towards "hasInput" for showing the copy button.
+            // Show or hide the copy button based on new user input (excluding the default 'Migration Trigger')
+            if (copyButton) {
+                copyButton.style.display = hasInput ? 'inline-block' : 'none';
+            }
+        }
+
+        /**
+         * Displays a temporary "Copied!" message on the copy button and a temporary success box.
+         * @param {HTMLElement} buttonElement - The button element to update.
+         */
+        function showCopySuccessMessage(buttonElement) {
+            const originalText = buttonElement.textContent;
+            buttonElement.textContent = "Copied! ";
+
+            const msgBox = document.createElement('div');
+            msgBox.textContent = "Data Copied Successfully! ";
+            msgBox.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background-color: rgba(0, 0, 0, 0.7);
+                color: white;
+                padding: 15px;
+                border-radius: 5px;
+                z-index: 1000;
+                font-family: Arial, sans-serif;
+            `;
+            document.body.appendChild(msgBox);
+
+            setTimeout(() => {
+                buttonElement.textContent = originalText;
+                msgBox.remove();
+            }, 2000);
+        }
+
+        // Add event listeners for all interactive elements
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup listeners for data fields
+            inputIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    // Use 'input' for text and 'change' for select/checkboxes/datetime
+                    element.addEventListener('input', updateResults);
+                }
+            });
+
+            migrationOfferCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateResults);
+            });
+
+            // Set the default migration trigger text in the results table on load
+            const triggerInput = document.getElementById('migration-trigger-input');
+            const resultTrigger = document.getElementById('result-migration-trigger');
+            if (triggerInput && resultTrigger && resultTrigger.children.length > 1) {
+                resultTrigger.children[1].textContent = triggerInput.value || '5G Technical Complaint';
+            }
+
+            // Reset Button Listener
+            const resetButton = document.getElementById('reset-button');
+            if (resetButton) {
+                resetButton.addEventListener('click', () => {
+                    inputIds.forEach(id => {
+                        const inputElement = document.getElementById(id);
+                        if (inputElement && (inputElement.tagName === 'INPUT' || inputElement.tagName === 'SELECT')) {
+                            inputElement.value = '';
+                        }
+                    });
+                    migrationOfferCheckboxes.forEach(checkbox => {
+                        checkbox.checked = false;
+                    });
+                    updateResults();
+                });
+            }
+
+            // Copy Button Listener - SIMPLIFIED FOR PORTAL COMPATIBILITY
+            if (copyButton) {
+                copyButton.addEventListener('click', () => {
+                    let textToCopy = '';
+                    const rows = resultTable.querySelectorAll('tbody tr');
+
+                    rows.forEach(row => {
+                        const cells = row.querySelectorAll('td');
+                        // Only copy rows that have content in the 'Details' column
+                        if (cells.length === 2 && cells[1].textContent.trim() !== '') {
+                            textToCopy += `${cells[0].textContent.trim()} ${cells[1].textContent.trim()}\n`;
+                        }
+                    });
+
+                    // 1. Create temporary textarea
+                    const tempTextArea = document.createElement('textarea');
+                    tempTextArea.value = textToCopy;
+                    // Make it invisible and outside the viewport to avoid screen disruption
+                    tempTextArea.style.position = 'absolute';
+                    tempTextArea.style.left = '-9999px';
+                    document.body.appendChild(tempTextArea);
+
+                    // 2. Select the text
+                    tempTextArea.focus();
+                    tempTextArea.select();
+                    // Fallback selection for iOS/some mobile browsers
+                    tempTextArea.setSelectionRange(0, 99999);
+
+                    // 3. Execute copy command
+                    try {
+                        document.execCommand('copy');
+                        showCopySuccessMessage(copyButton);
+                    } catch (err) {
+                        console.error('Copy failed: ', err);
+                        alert('Copy failed. Please select the text manually and copy.'); // Provide feedback
+                    }
+
+                    // 4. Remove temporary element
+                    document.body.removeChild(tempTextArea);
+                });
+            }
+
+            // Initial call to hide/show copy button
+            updateResults();
+        });
+    </script>
+</body>
+
+</html>
